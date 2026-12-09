@@ -621,9 +621,7 @@ chosen explicitly. `ConnectionExpiry` and `SubscriptionExpiry` set when the conn
 or subscription expires, if not at the token's expiry. A connection token's
 `Meta` is not visible to other clients, but the user owning the token can decode
 it: never put in it what that user must not see. A subscription token's `User`
-is the connection's user, and its `Client` binds it to one connection, by client
-ID - for a token made for a connection the application knows: Centrifugo refuses
-it from any other. A connection token's `Profile` sets Centrifugo PRO's
+is the connection's user. A connection token's `Profile` sets Centrifugo PRO's
 compression profile.
 
 .NET has no Ed25519, so an Ed25519 key takes the signing function of a library

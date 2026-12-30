@@ -21,6 +21,12 @@
     <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
   </ItemGroup>
 
+  <!-- CodeCoverage brings in a System.Text.Json with known vulnerabilities, which
+       NuGet's audit fails the restore on. Drop this once it brings in a fixed one. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="../../src/Centrifugal.Cent/Centrifugal.Cent.csproj" />
     <ProjectReference Include="../../src/Centrifugal.Cent.AspNetCore/Centrifugal.Cent.AspNetCore.csproj" />

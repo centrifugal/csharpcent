@@ -11,6 +11,11 @@ updates:
     groups:
       nuget:
         patterns: ["*"]
+    # Only the net8.0 tests reference it, to replace a vulnerable version, and
+    # they fail with version 11.
+    ignore:
+      - dependency-name: "System.Text.Json"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore(deps)"
   - package-ecosystem: github-actions
